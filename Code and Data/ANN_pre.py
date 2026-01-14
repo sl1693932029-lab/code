@@ -11,7 +11,7 @@ from sklearn.model_selection import GridSearchCV
 import warnings
 warnings.filterwarnings("ignore")
 # 读取数据集
-data = pd.read_csv('7.csv')
+data = pd.read_csv('6.csv', encoding='gbk')
 
 # 提取自变量和因变量
 X = data.iloc[:, :-1]  # 自变量，选择除最后一列以外的所有列
@@ -23,7 +23,7 @@ imputer = SimpleImputer(strategy='mean')
 X = imputer.fit_transform(X)
 
 # 划分训练集和测试集
-X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=43)
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=40)
 
 # 数据归一化
 scaler = StandardScaler()

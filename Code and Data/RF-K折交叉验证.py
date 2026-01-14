@@ -9,14 +9,14 @@ from sklearn.model_selection import train_test_split, cross_validate, KFold
 from sklearn.model_selection import train_test_split, cross_val_score, cross_validate, KFold
 from sklearn.metrics import mean_squared_error, r2_score
 # 读取数据集
-data = pd.read_csv('7.csv')
+data = pd.read_csv('6.csv', encoding='gbk')
 
 # 提取自变量和因变量
 X = data.iloc[:, :-1]  # 自变量，选择除最后一列以外的所有列
 y = data.iloc[:, -1]   # 因变量，选择最后一列
 
 # 划分训练集和测试集
-X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=20)
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=25)
 
 # 创建随机森林回归模型
 rf = RandomForestRegressor(

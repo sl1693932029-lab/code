@@ -13,7 +13,7 @@ import os
 
 # 读取数据集
 # data = pd.read_csv('selected_features_3.csv')
-data = pd.read_csv('7.csv')
+data = pd.read_csv('bc.csv')
 for col in data.columns:
     if any('%' in str(val) for val in data[col]):
         data[col] = data[col].str.replace('%', '').astype(float)
@@ -297,7 +297,7 @@ plt.tight_layout()
 #     os.makedirs('D:/pytharm/person/pecture/')
 
 # 保存测试集拟合图像
-plt.savefig('D:/pytharm/person/regression forecasting/8组特征量/XGBoost-test_fit.png', dpi=600)
+plt.savefig('D:/pytharm/person/regression forecasting/8组特征量/XGBoost-test_bc.png', dpi=600)
 # plt.savefig('C:/class/result/model-pre-result/123/CNN-test_fit.png', dpi=600)
 plt.show()
 
@@ -355,14 +355,14 @@ plt.tick_params(axis='both', direction='in', length=3)
 plt.legend(loc='upper left', frameon=False, prop={'weight': 'normal', 'size': 22, 'family': 'Arial'})
 
 # 添加文本
-plt.text(0.6, 0.02, f'Fitting equation:\ny = {train_slope:.2f}x + {train_intercept:.2f}\nR$^2$: {train_r2:.4f}',
+plt.text(0.6, 0.02, f'Fitting equation:\ny = {train_slope:.2f}x + {train_intercept:.2f}\nR$^2$: {train_r2:.3f}',
          fontsize=25, color='black', ha='left', va='bottom', fontname='Arial', fontweight='normal', transform=ax.transAxes)
 
 plt.grid(False)
 plt.tight_layout()
 
 # 保存训练集拟合图像
-plt.savefig('D:/pytharm/person/regression forecasting/8组特征量/XGBoost-train_fit.png', dpi=600)
+plt.savefig('D:/pytharm/person/regression forecasting/8组特征量/XGBoost-train_bc.png', dpi=300)
 # plt.savefig('C:/class/result/model-pre-result/123/CNN-train_fit.png', dpi=600)
 plt.show()
 

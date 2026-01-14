@@ -16,7 +16,7 @@ from sklearn.metrics import mean_squared_error, r2_score
 
 
 # 读取数据集
-data = pd.read_csv('7.csv')
+data = pd.read_csv('6.csv', encoding='gbk')
 
 # 获取特征名称
 feature_names = data.columns[:-1]
@@ -31,19 +31,19 @@ X = data.iloc[:, :-1]  # 自变量，选择除最后一列以外的所有列
 y = data.iloc[:, -1]   # 因变量，选择最后一列
 
 # 划分训练集和测试集
-X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=34)
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=43)
 
 # 定义参数网格
 param_grid = {
-    'n_estimators': [50, 70, 80],
-    'learning_rate': [0.1, 0.2, 0.3],
-    'max_depth': [2, 3],
-    'min_samples_leaf': [3, 4, 5],
-    'min_samples_split': [3, 4, 5]
+    'n_estimators': [30, 40],
+    'learning_rate': [0.1, 0.2],
+    'max_depth': [1, 2, 3],
+    'min_samples_leaf': [4, 5],
+    'min_samples_split': [4, 5]
 }
 
 # 定义 GBDT 回归模型
-gbdt_model = GradientBoostingRegressor(random_state=20)
+gbdt_model = GradientBoostingRegressor(random_state=43)
 
 # 使用网格搜索来寻找最佳参数
 grid_search = GridSearchCV(estimator=gbdt_model, param_grid=param_grid, cv=5, n_jobs=-1, verbose=2)
@@ -83,7 +83,7 @@ print("训练集决定系数 (R^2): %.4f" % train_r2)
 
 
 # K折交叉验证
-kfold = KFold(n_splits=10, shuffle=True, random_state=43)
+kfold = KFold(n_splits=10, shuffle=True, random_state=30)
 cv_mse = -cross_val_score(best_gbdt_model, X, y, cv=kfold, scoring='neg_mean_squared_error')
 cv_rmse = np.sqrt(cv_mse)
 cv_r2 = cross_val_score(best_gbdt_model, X, y, cv=kfold, scoring='r2')

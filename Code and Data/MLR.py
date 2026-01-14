@@ -12,7 +12,7 @@ from sklearn.linear_model import LinearRegression
 from sklearn.pipeline import make_pipeline
 # 读取数据集
 #data = pd.read_csv('selected_features_2_1.csv')
-data = pd.read_csv('7.csv')
+data = pd.read_csv('6.csv', encoding='gbk')
 # 获取特征名称
 feature_names = data.columns[:-1]
 
@@ -22,7 +22,7 @@ y = data.iloc[:, -1]   # 因变量，选择最后一列
 #print(y)
 
 # 划分训练集和测试集
-X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=18)
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=33)
 
 # 创建线性回归模型对象
 # 初始化 LinearRegression 模型，手动设置所需参数

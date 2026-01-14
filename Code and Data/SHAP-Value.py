@@ -7,7 +7,7 @@ from sklearn.metrics import mean_squared_error, r2_score
 from xgboost.sklearn import XGBRegressor
 
 # 读取数据集
-data = pd.read_csv('7.csv')
+data = pd.read_csv('6.csv', encoding='gbk')
 for col in data.columns:
     if any('%' in str(val) for val in data[col]):
         data[col] = data[col].str.replace('%', '').astype(float)

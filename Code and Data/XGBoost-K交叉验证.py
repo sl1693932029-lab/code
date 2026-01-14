@@ -12,7 +12,7 @@ import os
 import joblib  # 导入joblib用于保存模型
 
 # 读取数据集
-data = pd.read_csv('7.csv')
+data = pd.read_csv('6.csv', encoding='gbk')
 for col in data.columns:
     if any('%' in str(val) for val in data[col]):
         data[col] = data[col].str.replace('%', '').astype(float)

@@ -15,7 +15,7 @@ from sklearn.model_selection import GridSearchCV, RandomizedSearchCV
 # 读取数据集
 #data = pd.read_csv('selected_features_3_2.csv')
 #data = pd.read_csv('666_2.csv')
-data = pd.read_csv('7.csv')
+data = pd.read_csv('6.csv', encoding='gbk')
 
 # 获取特征名称
 feature_names = data.columns[:-1]
